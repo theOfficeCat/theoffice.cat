@@ -432,7 +432,7 @@ footer {
 }
 
 @media print {
-  @page { size: A4; margin: 1.2cm 1.3cm; }
+  @page { size: A4; margin: 1.0cm 1.2cm; }
 
   :root {
     color-scheme: light;
@@ -455,48 +455,51 @@ footer {
   body {
     background: #ffffff;
     color: #111827;
-    font-size: 10pt;
-    line-height: 1.42;
+    font-size: 9.5pt;
+    line-height: 1.35;
   }
 
   .wrap { max-width: none; padding: 0; }
   .site-header, footer, .btn-print { display: none !important; }
 
   .cv-sheet {
+    display: block;
     border: none;
     box-shadow: none;
     border-radius: 0;
     padding: 0;
     background: #ffffff;
+    break-inside: auto;
   }
 
   .cv-hero {
-    border-bottom: 1.5pt solid #174A6E;
-    padding-bottom: 0.45cm;
-    margin-bottom: 0.55cm;
+    border-bottom: 1.2pt solid #174A6E;
+    padding-bottom: 0.3cm;
+    margin-bottom: 0.4cm;
+    break-inside: avoid;
   }
 
   .cv-hero h1 {
-    font-size: 19pt;
+    font-size: 18pt;
     color: #111827;
   }
 
   .cv-subtitle {
     color: #174A6E;
-    font-size: 10.5pt;
-    margin: 2pt 0 4pt;
+    font-size: 10pt;
+    margin: 1.5pt 0 3pt;
   }
 
   .cv-summary {
     color: #374151;
-    font-size: 9.5pt;
-    margin-bottom: 7pt;
+    font-size: 9pt;
+    margin-bottom: 5pt;
     max-width: none;
   }
 
   .cv-contact {
-    gap: 3pt 12pt;
-    font-size: 8.8pt;
+    gap: 2pt 10pt;
+    font-size: 8.5pt;
   }
 
   .contact-pill {
@@ -505,102 +508,143 @@ footer {
     padding: 0;
     border-radius: 0;
     color: #111827;
-    gap: 4pt;
+    gap: 3.5pt;
   }
 
   .contact-pill svg {
-    width: 11pt;
-    height: 11pt;
+    width: 10.5pt;
+    height: 10.5pt;
     color: #174A6E;
   }
 
+  /* Use block/float instead of CSS Grid so browsers paginate across pages smoothly */
   .cv-grid {
-    grid-template-columns: 27% 1fr;
-    gap: 0.85cm;
+    display: block;
+    break-inside: auto;
   }
 
-  .cv-section { margin-bottom: 0.42cm; }
+  .cv-grid::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+
+  .cv-sidebar {
+    float: left;
+    width: 26%;
+    display: block;
+    break-inside: auto;
+  }
+
+  .cv-main {
+    margin-left: 30%;
+    display: block;
+    break-inside: auto;
+  }
+
+  .cv-section {
+    display: block;
+    margin-bottom: 0.32cm;
+    break-inside: auto;
+  }
 
   .cv-section h2 {
-    font-size: 9.5pt;
+    font-size: 9pt;
     color: #174A6E;
-    border-bottom: 1pt solid #174A6E;
-    padding-bottom: 2pt;
-    margin-bottom: 6pt;
+    border-bottom: 0.9pt solid #174A6E;
+    padding-bottom: 1.5pt;
+    margin-bottom: 4.5pt;
     break-after: avoid;
   }
 
   .skill-group {
-    margin-bottom: 6pt;
+    margin-bottom: 4.5pt;
     break-inside: avoid;
   }
 
   .skill-group-title {
     color: #374151;
-    font-size: 8.5pt;
-    margin-bottom: 2pt;
+    font-size: 8.2pt;
+    margin-bottom: 1pt;
   }
 
   .skill-list {
-    gap: 2pt 4pt;
+    display: block;
   }
 
   .skill-list li {
+    display: inline;
     background: transparent;
     border: none;
     padding: 0;
     color: #111827;
-    font-size: 9pt;
+    font-size: 8.6pt;
     font-weight: 400;
   }
 
   .skill-list li:not(:last-child)::after {
-    content: " ·";
+    content: " · ";
     color: #6b7280;
   }
 
   .lang-list li {
-    padding: 2pt 0;
-    font-size: 9pt;
+    display: block;
+    padding: 1.5pt 0;
+    font-size: 8.7pt;
     border-bottom: none;
   }
 
   .lang-level {
     color: #374151;
-    font-size: 8.5pt;
+    font-size: 8.2pt;
+  }
+
+  .lang-level::before {
+    content: " — ";
   }
 
   .org-card {
+    display: block;
     border: none;
     background: transparent;
     padding: 0;
     break-inside: avoid;
   }
 
-  .org-card .item-title { font-size: 9.2pt; color: #111827; }
-  .org-card .item-sub { font-size: 8.4pt; color: #374151; }
+  .org-card .item-title { font-size: 8.8pt; color: #111827; }
+  .org-card .item-sub { font-size: 8pt; color: #374151; }
 
   .timeline {
+    display: block;
     border-left: 1pt solid #cbd5e1;
-    padding-left: 10pt;
+    padding-left: 9pt;
+    break-inside: auto;
   }
 
   .timeline-item {
-    margin-bottom: 7pt;
+    display: block;
+    margin-bottom: 5.5pt;
     break-inside: avoid;
   }
 
   .timeline-item::before {
-    left: -13.5pt;
-    top: 4pt;
-    width: 6pt;
-    height: 6pt;
+    left: -12.5pt;
+    top: 3.5pt;
+    width: 5.5pt;
+    height: 5.5pt;
     border: 1.5pt solid #ffffff;
     background: #174A6E;
   }
 
+  .entry-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6pt;
+  }
+
   .entry-title {
-    font-size: 9.8pt;
+    font-size: 9.3pt;
     color: #111827;
   }
 
@@ -609,73 +653,82 @@ footer {
     background: transparent;
     padding: 0;
     color: #374151;
-    font-size: 8.5pt;
+    font-size: 8.2pt;
   }
 
   .entry-sub {
     color: #374151;
-    font-size: 9pt;
-    margin-top: 1pt;
+    font-size: 8.6pt;
+    margin-top: 0.5pt;
   }
 
   .pub-item {
-    padding-bottom: 6pt;
-    margin-bottom: 6pt;
+    display: block;
+    padding-bottom: 4.5pt;
+    margin-bottom: 4.5pt;
     border-bottom: 0.5pt dashed #cbd5e1;
     break-inside: avoid;
   }
 
   .pub-meta {
-    font-size: 8.6pt;
+    display: block;
+    font-size: 8.3pt;
     color: #374151;
-    margin-top: 2pt;
-    gap: 5pt;
+    margin-top: 1.5pt;
   }
 
   .badge {
     background: #eef4f8;
     border-color: #bfd2e2;
     color: #174A6E;
-    font-size: 7.5pt;
-    padding: 0.5pt 4pt;
+    font-size: 7.2pt;
+    padding: 0.5pt 3.5pt;
+    margin-right: 4pt;
   }
 
   .doi-link {
-    font-size: 8.2pt;
+    display: block;
+    margin-top: 1pt;
+    font-size: 8pt;
     color: #174A6E;
   }
 
   .projects-grid {
-    grid-template-columns: 1fr;
-    gap: 6pt;
+    display: block;
+    break-inside: auto;
   }
 
   .project-card {
+    display: block;
     border: none;
-    border-left: 2pt solid #174A6E;
+    border-left: 1.8pt solid #174A6E;
     border-radius: 0;
     background: transparent;
-    padding: 1pt 0 1pt 8pt;
-    gap: 1.5pt;
+    padding: 0.5pt 0 0.5pt 7pt;
+    margin-bottom: 5pt;
     break-inside: avoid;
   }
 
   .project-head {
-    font-size: 9.6pt;
+    display: inline;
+    font-size: 9.2pt;
     color: #111827;
   }
 
   .project-head svg { display: none; }
 
   .project-repo {
-    font-size: 8.2pt;
+    display: inline;
+    margin-left: 5pt;
+    font-size: 8pt;
     color: #174A6E;
   }
 
   .project-desc {
-    font-size: 8.8pt;
+    font-size: 8.4pt;
     color: #374151;
-    line-height: 1.38;
+    line-height: 1.32;
+    margin-top: 1pt;
   }
 
   a { color: #174A6E; text-decoration: none; }
