@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+  {{- $css := resources.Get "css/style.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="{{ site.Home.RelPermalink }}">theoffice.cat</a>
+      <div class="nav-right">
+        <nav>
+          <a href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} class="active"{{ end }}>{{ site.Params.nav_cv }}</a>
+          <a href="{{ "posts/" | relLangURL }}"{{ if eq .Section "posts" }} class="active"{{ end }}>{{ site.Params.nav_posts }}</a>
+        </nav>
+        <div class="lang-switch" aria-label="Language">
+          {{- $curr := site.Language.Lang -}}
+          {{- range site.Languages -}}
+            {{- $lang := .Lang -}}
+            {{- if eq $lang $curr -}}
+              <span class="current">{{ upper $lang }}</span>
+            {{- else -}}
+              {{- $target := cond (eq $lang "ca") "/" (printf "/%s/" $lang) -}}
+              {{- range $.Translations -}}
+                {{- if eq .Lang $lang -}}
+                  {{- $target = .RelPermalink -}}
+                {{- end -}}
+              {{- end -}}
+              <a href="{{ $target }}">{{ upper $lang }}</a>
+            {{- end -}}
+          {{- end -}}
+        </div>
+        {{ if .IsHome }}
+        <button class="btn-print" type="button" onclick="window.print()">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>{{ site.Params.print_btn }}</span>
+        </button>
+        {{ end }}
+      </div>
+    </header>
+    <main>
+      {{- block "main" . }}{{- end }}
+    </main>
+    <footer>
+      <span>&copy; {{ now.Year }} Raúl Gilabert Gámez</span>
+      <span>theoffice.cat · {{ site.Params.footer_note }}</span>
+    </footer>
+  </div>
+</body>
+</html>

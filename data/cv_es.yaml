@@ -1,0 +1,97 @@
+name: "Raúl Gilabert Gámez"
+subtitle: "Ingeniero RTL · Computación de Alto Rendimiento"
+summary: "Ingeniero RTL en el Barcelona Supercomputing Center y estudiante del Máster en Computación de Alto Rendimiento en la UPC, con contribuciones en diseño y verificación de hardware abierto RISC-V."
+contact:
+  email: "raulgilabertgamez@gmail.com"
+  location: "Barcelona"
+  linkedin:
+    label: "linkedin.com/in/raulgilabertg/"
+    url: "https://linkedin.com/in/raulgilabertg/"
+  github:
+    label: "github.com/theOfficeCat"
+    url: "https://github.com/theOfficeCat"
+  orcid:
+    label: "0009-0008-1670-9600"
+    url: "https://orcid.org/0009-0008-1670-9600"
+
+sections:
+  skills: "Habilidades"
+  languages: "Idiomas"
+  organizations: "Organizaciones"
+  experience: "Experiencia laboral"
+  education: "Educación"
+  publications: "Publicaciones"
+  projects: "Proyectos"
+
+skill_groups:
+  - label: "Hardware y RTL"
+    items: ["SystemVerilog", "VHDL", "Verilator", "QuestaSim"]
+  - label: "Programación"
+    items: ["C", "C++", "Ensamblador (x86, RISC-V, MIPS)", "Python", "JavaScript"]
+  - label: "Herramientas"
+    items: ["Linux", "LaTeX"]
+
+languages:
+  - name: "Catalán"
+    level: "Nativo"
+  - name: "Español"
+    level: "Nativo"
+  - name: "Inglés"
+    level: "Competencia profesional"
+
+organizations:
+  - role: "Miembro de LinuxUPC"
+    description: "Asociación para la promoción del Software Libre"
+    period: "Septiembre 2021 – Actualidad"
+    place: "Universitat Politècnica de Catalunya, Barcelona"
+
+experience:
+  - role: "Junior RTL Engineer"
+    period: "Junio 2025 – Actualidad"
+    place: "Barcelona Supercomputing Center, Barcelona"
+  - role: "Undergraduate RTL Engineer"
+    period: "Marzo 2024 – Junio 2025"
+    place: "Barcelona Supercomputing Center, Barcelona"
+
+education:
+  - degree: "Máster en Innovación e Investigación en Informática (Computación de Alto Rendimiento)"
+    period: "Septiembre 2025 – Actualidad"
+    place: "Universitat Politècnica de Catalunya, Barcelona"
+  - degree: "Grado en Ingeniería Informática (Ingeniería de Computadores)"
+    period: "Septiembre 2021 – Junio 2025"
+    place: "Universitat Politècnica de Catalunya, Barcelona"
+
+publications:
+  - title: "Implementation of bit-manipulation extensions on Sargantana RISC-V core"
+    type: "TFG"
+    venue: "Trabajo de Fin de Grado"
+    date: "Junio 2025"
+    doi: "https://doi.org/2117/446560"
+  - title: "REPTILES: Repeated Tiles of Sargantana, a RISC-V multicore based on OpenPiton"
+    type: "Póster"
+    venue: "Póster presentado en el RISC-V Summit Europe 2025"
+    date: "2025"
+    doi: ""
+  - title: "Evaluation of Optimized PQC Standards ML-KEM and ML-DSA on Sargantana RV64GBV core"
+    type: "Póster"
+    venue: "Póster presentado en el RISC-V Summit Europe 2025"
+    date: "2025"
+    doi: ""
+
+projects:
+  - name: "Sargantana"
+    url: "https://github.com/bsc-loca/sargantana/"
+    label: "bsc-loca/sargantana"
+    description: "Núcleo RISC-V en orden de 7 etapas que implementa la ISA RV64GCBH."
+  - name: "Izumi"
+    url: "https://github.com/Izumi-visualizer/izumi/"
+    label: "Izumi-visualizer/izumi"
+    description: "Visualizador de pipeline de instrucciones para el formato Onikiri2-Kanata basado en Konata y enfocado a la ejecución en consola."
+  - name: "CVFPU"
+    url: "https://github.com/openhwfoundation/cvfpu/"
+    label: "openhwfoundation/cvfpu"
+    description: "Unidad de coma flotante paramétrica con soporte para formatos y operaciones RISC-V estándar así como formatos de transprecisión."
+  - name: "Tartaruga"
+    url: "https://github.com/theOfficeCat/tartaruga"
+    label: "theOfficeCat/tartaruga"
+    description: "Pequeño núcleo RISC-V de 32 bits en SystemVerilog iniciado como proyecto académico, donde pruebo ideas, añado instrucciones y analizo su comportamiento en simulación."

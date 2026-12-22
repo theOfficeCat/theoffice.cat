@@ -1,0 +1,45 @@
+baseURL = "https://theoffice.cat/"
+defaultContentLanguage = "ca"
+defaultContentLanguageInSubdir = false
+title = "Raúl Gilabert Gámez — theoffice.cat"
+
+[languages]
+  [languages.ca]
+    languageCode = "ca"
+    languageName = "Català"
+    weight = 1
+    title = "Raúl Gilabert Gámez — CV"
+    [languages.ca.params]
+      nav_cv = "CV"
+      nav_posts = "Articles"
+      print_btn = "Imprimir / PDF"
+      footer_note = "Fet amb Hugo"
+      not_found_title = "404 — Pàgina no trobada"
+      not_found_body = "La pàgina sol·licitada no existeix."
+      not_found_back = "Torna a l\u0027inici"
+  [languages.es]
+    languageCode = "es"
+    languageName = "Español"
+    weight = 2
+    title = "Raúl Gilabert Gámez — CV"
+    [languages.es.params]
+      nav_cv = "CV"
+      nav_posts = "Artículos"
+      print_btn = "Imprimir / PDF"
+      footer_note = "Hecho con Hugo"
+      not_found_title = "404 — Página no encontrada"
+      not_found_body = "La página solicitada no existe."
+      not_found_back = "Volver al inicio"
+  [languages.en]
+    languageCode = "en"
+    languageName = "English"
+    weight = 3
+    title = "Raúl Gilabert Gámez — CV"
+    [languages.en.params]
+      nav_cv = "CV"
+      nav_posts = "Posts"
+      print_btn = "Print / PDF"
+      footer_note = "Built with Hugo"
+      not_found_title = "404 — Page not found"
+      not_found_body = "The requested page does not exist."
+      not_found_back = "Return home"
