@@ -432,14 +432,251 @@ footer {
 }
 
 @media print {
-  @page { size: A4; margin: 1.05cm; }
-  body { background: #fff; color: #000; font-size: 9.5pt; }
+  @page { size: A4; margin: 1.2cm 1.3cm; }
+
+  :root {
+    color-scheme: light;
+    --accent: #174A6E;
+    --accent-soft: #eef4f8;
+    --accent-border: #bfd2e2;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-alt: #ffffff;
+    --fg: #111827;
+    --muted: #374151;
+    --border: #cbd5e1;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    background: #ffffff;
+    color: #111827;
+    font-size: 10pt;
+    line-height: 1.42;
+  }
+
   .wrap { max-width: none; padding: 0; }
   .site-header, footer, .btn-print { display: none !important; }
-  .cv-sheet { border: none; box-shadow: none; padding: 0; background: #fff; }
-  .cv-hero { padding-bottom: 0.65rem; margin-bottom: 0.9rem; }
-  .cv-grid { grid-template-columns: 28% 1fr; gap: 1cm; }
-  .contact-pill, .entry-date, .org-card, .project-card { background: #fff; border-color: #d0d7de; }
-  .projects-grid { grid-template-columns: 1fr; gap: 0.4rem; }
+
+  .cv-sheet {
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .cv-hero {
+    border-bottom: 1.5pt solid #174A6E;
+    padding-bottom: 0.45cm;
+    margin-bottom: 0.55cm;
+  }
+
+  .cv-hero h1 {
+    font-size: 19pt;
+    color: #111827;
+  }
+
+  .cv-subtitle {
+    color: #174A6E;
+    font-size: 10.5pt;
+    margin: 2pt 0 4pt;
+  }
+
+  .cv-summary {
+    color: #374151;
+    font-size: 9.5pt;
+    margin-bottom: 7pt;
+    max-width: none;
+  }
+
+  .cv-contact {
+    gap: 3pt 12pt;
+    font-size: 8.8pt;
+  }
+
+  .contact-pill {
+    border: none;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    color: #111827;
+    gap: 4pt;
+  }
+
+  .contact-pill svg {
+    width: 11pt;
+    height: 11pt;
+    color: #174A6E;
+  }
+
+  .cv-grid {
+    grid-template-columns: 27% 1fr;
+    gap: 0.85cm;
+  }
+
+  .cv-section { margin-bottom: 0.42cm; }
+
+  .cv-section h2 {
+    font-size: 9.5pt;
+    color: #174A6E;
+    border-bottom: 1pt solid #174A6E;
+    padding-bottom: 2pt;
+    margin-bottom: 6pt;
+    break-after: avoid;
+  }
+
+  .skill-group {
+    margin-bottom: 6pt;
+    break-inside: avoid;
+  }
+
+  .skill-group-title {
+    color: #374151;
+    font-size: 8.5pt;
+    margin-bottom: 2pt;
+  }
+
+  .skill-list {
+    gap: 2pt 4pt;
+  }
+
+  .skill-list li {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: #111827;
+    font-size: 9pt;
+    font-weight: 400;
+  }
+
+  .skill-list li:not(:last-child)::after {
+    content: " ·";
+    color: #6b7280;
+  }
+
+  .lang-list li {
+    padding: 2pt 0;
+    font-size: 9pt;
+    border-bottom: none;
+  }
+
+  .lang-level {
+    color: #374151;
+    font-size: 8.5pt;
+  }
+
+  .org-card {
+    border: none;
+    background: transparent;
+    padding: 0;
+    break-inside: avoid;
+  }
+
+  .org-card .item-title { font-size: 9.2pt; color: #111827; }
+  .org-card .item-sub { font-size: 8.4pt; color: #374151; }
+
+  .timeline {
+    border-left: 1pt solid #cbd5e1;
+    padding-left: 10pt;
+  }
+
+  .timeline-item {
+    margin-bottom: 7pt;
+    break-inside: avoid;
+  }
+
+  .timeline-item::before {
+    left: -13.5pt;
+    top: 4pt;
+    width: 6pt;
+    height: 6pt;
+    border: 1.5pt solid #ffffff;
+    background: #174A6E;
+  }
+
+  .entry-title {
+    font-size: 9.8pt;
+    color: #111827;
+  }
+
+  .entry-date {
+    border: none;
+    background: transparent;
+    padding: 0;
+    color: #374151;
+    font-size: 8.5pt;
+  }
+
+  .entry-sub {
+    color: #374151;
+    font-size: 9pt;
+    margin-top: 1pt;
+  }
+
+  .pub-item {
+    padding-bottom: 6pt;
+    margin-bottom: 6pt;
+    border-bottom: 0.5pt dashed #cbd5e1;
+    break-inside: avoid;
+  }
+
+  .pub-meta {
+    font-size: 8.6pt;
+    color: #374151;
+    margin-top: 2pt;
+    gap: 5pt;
+  }
+
+  .badge {
+    background: #eef4f8;
+    border-color: #bfd2e2;
+    color: #174A6E;
+    font-size: 7.5pt;
+    padding: 0.5pt 4pt;
+  }
+
+  .doi-link {
+    font-size: 8.2pt;
+    color: #174A6E;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 6pt;
+  }
+
+  .project-card {
+    border: none;
+    border-left: 2pt solid #174A6E;
+    border-radius: 0;
+    background: transparent;
+    padding: 1pt 0 1pt 8pt;
+    gap: 1.5pt;
+    break-inside: avoid;
+  }
+
+  .project-head {
+    font-size: 9.6pt;
+    color: #111827;
+  }
+
+  .project-head svg { display: none; }
+
+  .project-repo {
+    font-size: 8.2pt;
+    color: #174A6E;
+  }
+
+  .project-desc {
+    font-size: 8.8pt;
+    color: #374151;
+    line-height: 1.38;
+  }
+
   a { color: #174A6E; text-decoration: none; }
 }
